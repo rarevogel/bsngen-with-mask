@@ -25,10 +25,18 @@ Geef een seed mee bij het importeren (``Library    BsnLibrary.py    seed=42``) o
 `Zet Seed`, dan krijg je elke run dezelfde nummers.
 """
 
+import os
 import random
+import sys
 from typing import List, Optional
 
-import bsn_gen
+# Zorg dat bsn_gen.py (in dezelfde map) altijd gevonden wordt, ook als de VS Code-
+# extensie of robot de library laadt zonder deze map op het Python-pad.
+_HIER = os.path.dirname(os.path.abspath(__file__))
+if _HIER not in sys.path:
+    sys.path.insert(0, _HIER)
+
+import bsn_gen  # noqa: E402
 
 
 class BsnLibrary:

@@ -197,6 +197,21 @@ Klant Aanmaken Met Test-BSN
 
 **Uniek binnen een run:** de library onthoudt welke BSN's al zijn uitgegeven via `Genereer Bsn(s)` en geeft die niet nogmaals, ook niet in een andere test of suite binnen dezelfde run. Raken de nummers voor een masker op, dan faalt het keyword met een duidelijke melding.
 
+### VS Code (RobotCode)
+
+Worden de keywords niet herkend in VS Code:
+
+1. Zet `bsn_gen.py` en `BsnLibrary.py` in **dezelfde map**.
+2. Zet in `.vscode/settings.json` van je project:
+   ```json
+   { "robotcode.robot.pythonPath": ["."] }
+   ```
+   Staan de bestanden in een submap, bijv. `libraries/`, gebruik dan `["./libraries"]`.
+3. Zorg dat de Python-interpreter die VS Code gebruikt (`Python: Select Interpreter`) `robotframework` heeft geïnstalleerd.
+4. Voer uit: `Ctrl+Shift+P` → **RobotCode: Clear Cache and Restart Language Servers**.
+
+Lukt het dan nog niet, ga met de muis op de `Library`-regel staan: daar staat de foutmelding van het laden.
+
 **Documentatie van de keywords** genereer je met:
 
 ```bash
