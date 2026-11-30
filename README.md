@@ -212,6 +212,8 @@ Worden de keywords niet herkend in VS Code:
 
 Lukt het dan nog niet, ga met de muis op de `Library`-regel staan: daar staat de foutmelding van het laden.
 
+**"Imported library ... contains no keywords":** Robot Framework zoekt een class met dezelfde naam als het bestand. Op Windows komt de bestandsnaam soms in kleine letters binnen (`bsnlibrary.py`), waardoor de class `BsnLibrary` niet werd gevonden. Vanaf deze versie maakt `BsnLibrary.py` de class ook bereikbaar onder de werkelijke bestandsnaam, dus het werkt ongeacht hoofd- of kleine letters (of als je het bestand hernoemt). Voer na het vervangen van het bestand opnieuw **RobotCode: Clear Cache and Restart Language Servers** uit.
+
 **Documentatie van de keywords** genereer je met:
 
 ```bash

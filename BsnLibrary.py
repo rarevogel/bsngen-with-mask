@@ -191,3 +191,10 @@ class BsnLibrary:
             if m is not None and int(c) != m:
                 raise AssertionError(
                     f"{bsn} voldoet niet aan masker '{masker}': positie {i} is {c}, verwacht {m}.")
+
+
+# Robot Framework zoekt een class met dezelfde naam als het bestand. Op Windows komt de
+# bestandsnaam soms in kleine letters binnen (bsnlibrary.py) en wordt de class dan niet
+# gevonden ("contains no keywords"). Daarom is de class ook bereikbaar onder de werkelijke
+# modulenaam, hoe het bestand ook heet.
+globals()[__name__.rpartition(".")[2]] = BsnLibrary
